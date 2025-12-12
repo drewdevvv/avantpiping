@@ -1,0 +1,36 @@
+# Cloudflare Pages Build Configuration
+
+## Build settings for Cloudflare Pages Dashboard:
+
+**Build command:**
+```
+npx @cloudflare/next-on-pages
+```
+
+**Build output directory:**
+```
+.vercel/output/static
+```
+
+**Root directory:**
+```
+/
+```
+
+**Environment variables:**
+- `NODE_VERSION`: `18`
+- `RESEND_API_KEY`: (your Resend API key)
+- `NEXT_PUBLIC_GA_MEASUREMENT_ID`: (your Google Analytics ID)
+
+## Important Notes:
+
+1. Make sure to use Node.js 18 or higher
+2. The build command uses `@cloudflare/next-on-pages` adapter
+3. This enables full Next.js features including API routes on Cloudflare Pages
+4. Build time: ~2-3 minutes
+
+## If you get errors:
+
+1. Make sure Node version is set to 18+ in Cloudflare Pages settings
+2. Check that all environment variables are set
+3. Check the build logs for specific errors

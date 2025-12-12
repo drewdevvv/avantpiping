@@ -22,14 +22,16 @@ Complete guide for deploying and configuring avantpiping.com on Cloudflare.
 2. **Configure Build Settings**
    ```
    Framework preset: Next.js
-   Build command: npm run build
-   Build output directory: out
+   Build command: npx @cloudflare/next-on-pages
+   Build output directory: .vercel/output/static
    Root directory: /
+   Node version: 18 or higher
    ```
 
 3. **Environment Variables**
    Add these in the Cloudflare Pages dashboard:
    ```
+   NODE_VERSION=18
    RESEND_API_KEY=your_resend_api_key
    NEXT_PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXXXXX
    ```
@@ -45,7 +47,7 @@ Complete guide for deploying and configuring avantpiping.com on Cloudflare.
 npm run build
 
 # Deploy with Wrangler
-npx wrangler pages deploy out --project-name=avantpiping
+npx wrangler pages deploy .vercel/output/static --project-name=avantpiping
 ```
 
 ## Step 2: Custom Domain Setup

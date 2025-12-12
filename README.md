@@ -63,9 +63,11 @@ Open [http://localhost:3000](http://localhost:3000) to view the site.
 2. Go to **Workers & Pages** → **Create application** → **Pages**
 3. Connect your GitHub repository
 4. Configure build settings:
-   - **Build command:** `npm run build`
-   - **Build output directory:** `out`
+   - **Framework preset:** Next.js
+   - **Build command:** `npx @cloudflare/next-on-pages`
+   - **Build output directory:** `.vercel/output/static`
 5. Add environment variables:
+   - `NODE_VERSION=18`
    - `RESEND_API_KEY`
    - `NEXT_PUBLIC_GA_MEASUREMENT_ID`
 6. Click **Save and Deploy**
@@ -83,7 +85,7 @@ npm install -g wrangler
 wrangler login
 
 # Deploy
-npx wrangler pages deploy out --project-name=avantpiping
+npx wrangler pages deploy .vercel/output/static --project-name=avantpiping
 ```
 
 ## Email Setup with Resend
